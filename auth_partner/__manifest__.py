@@ -6,7 +6,7 @@
 {
     "name": "Partner Auth",
     "summary": "Implements the base features for a authenticable partner",
-    "version": "18.0.1.0.1",
+    "version": "19.0.1.0.0",
     "license": "AGPL-3",
     "author": "Akretion,Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/rest-framework",

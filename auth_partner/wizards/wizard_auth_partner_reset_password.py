@@ -49,7 +49,7 @@ class WizardAuthPartnerResetPassword(models.TransientModel):
             expiration_delta = timedelta(**{key: float(duration)})
 
         for auth_partner in self.env["auth.partner"].browse(
-            self._context["active_ids"]
+            self.env.context["active_ids"]
         ):
             auth_partner.directory_id._send_mail_background(
                 self.template_id,

@@ -71,13 +71,10 @@ class AuthPartner(models.Model):
         "sent by email"
     )
 
-    _sql_constraints = [
-        (
-            "directory_login_uniq",
-            "unique (directory_id, login)",
-            "Login must be uniq per directory !",
-        ),
-    ]
+    _directory_login_uniq = models.Constraint(
+        "unique (directory_id, login)",
+        "Login must be uniq per directory !",
+    )
 
     @api.depends("partner_id.email")
     def _compute_login(self):
