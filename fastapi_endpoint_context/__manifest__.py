@@ -4,7 +4,7 @@
 
 {
     "name": "fastapi_endpoint_context",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "author": "Akretion, Odoo Community Association (OCA)",
     "summary": "Provides an overridable request context for FastAPI endpoints",
     "depends": ["fastapi"],
