@@ -3,9 +3,8 @@
 
 {
     "name": "Extendable",
-    "summary": """
-        Extendable classes registry loader for Odoo""",
-    "version": "19.0.1.0.0",
+    "summary": "Extendable classes registry loader for Odoo",
+    "version": "20.0.1.0.0",
     "development_status": "Beta",
     "maintainers": ["lmignon"],
     "license": "LGPL-3",
