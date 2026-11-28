@@ -3,7 +3,7 @@
 
 from contextlib import contextmanager
 
-from odoo import SUPERUSER_ID, api
+from odoo import api
 from odoo.modules.registry import Registry
 from odoo.tests import common
 
@@ -26,7 +26,7 @@ def _get_addon_name(full_name: str) -> str:
 @contextmanager
 def new_rollbacked_env():
     registry = Registry(common.get_db_name())
-    uid = SUPERUSER_ID
+    uid = api.SUPERUSER_ID
     cr = registry.cursor()
     try:
         yield api.Environment(cr, uid, {})
