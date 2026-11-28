@@ -146,7 +146,7 @@ class FastapiEndpoint(models.Model):
         if refresh_fastapi_app:
             self._reset_app()
         if "user_id" in vals:
-            self.env.registry.clear_cache()
+            self.env.transaction.invalidate_ormcache()
         return False
 
     @api.model
@@ -206,7 +206,7 @@ class FastapiEndpoint(models.Model):
         invalidate their cache as well. This is required to ensure that any change
         requiring a reset of the app is propagated to all the running instances.
         """
-        self.env.registry.clear_cache()
+        self.env.transaction.invalidate_ormcache()
 
     @api.model
     def _normalize_url_path(self, path) -> str:

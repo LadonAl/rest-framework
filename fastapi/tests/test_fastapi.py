@@ -242,3 +242,14 @@ class FastAPIHttpCase(HttpCase):
         response = self.url_open(route, timeout=20)
         self.assertEqual(response.status_code, 200)
         self.assertIn(self.fastapi_multi_demo_app.root_path, str(response.url))
+
+    def test_write_invalidates_caches(self):
+        # Writing an app or user field resets the cached app data and uid
+        endpoint = self.fastapi_demo_app
+        root_path = endpoint.root_path
+        self.assertEqual(endpoint.get_uid(root_path), endpoint.user_id.id)
+        endpoint.write({"expose_doc_urls": not endpoint.expose_doc_urls})
+        endpoint.write({"user_id": self.env.ref("base.user_admin").id})
+        self.assertEqual(
+            endpoint.get_uid(root_path), self.env.ref("base.user_admin").id
+        )
