@@ -1,6 +1,6 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
-    <record model="fastapi.endpoint" id="fastapi_endpoint_demo">
+    <record id="fastapi_endpoint_demo" model="fastapi.endpoint">
         <field name="name">Fastapi Auth Partner Demo Endpoint</field>
         <field
             name="description"
