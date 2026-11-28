@@ -16,7 +16,9 @@ class TestExtendableRegistryLoader(TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         cls.loader = cls.env["extendable.registry.loader"]
-        cls.installed = cls.env["ir.module.module"].search([("state", "=", "installed")])
+        cls.installed = cls.env["ir.module.module"].search(
+            [("state", "=", "installed")]
+        )
 
     def _build_registry(self, **kwargs):
         with mock.patch.object(ExtendableClassesRegistry, "init_registry") as init:
@@ -30,7 +32,8 @@ class TestExtendableRegistryLoader(TransactionCase):
         matchings = self._build_registry()
         self.assertEqual(matchings[0], "odoo.addons.base.*")
         self.assertEqual(
-            set(matchings), {f"odoo.addons.{name}.*" for name in self.installed.mapped("name")}
+            set(matchings),
+            {f"odoo.addons.{name}.*" for name in self.installed.mapped("name")},
         )
 
     def test_build_registry_exclude_addons(self):
