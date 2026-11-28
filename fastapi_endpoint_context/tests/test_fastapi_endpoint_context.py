@@ -26,6 +26,7 @@ class FastAPIEndpointContextCase(FastAPITransactionCase):
     @classmethod
     def setUpClass(cls) -> None:
         super().setUpClass()
+        cls.env["fastapi.endpoint"]._load_demo_data()
         cls.default_fastapi_router = demo_router
         cls.default_fastapi_running_user = cls.env.ref("fastapi.my_demo_app_user")
         cls.endpoint = cls.env.ref("fastapi.fastapi_endpoint_demo")
