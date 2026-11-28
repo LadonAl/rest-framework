@@ -1,7 +1,7 @@
 import datetime
 
 from odoo import fields
-from odoo.tests import TransactionCase
+from odoo.tests import TransactionCase, new_test_user
 
 from pydantic import Field
 
@@ -46,12 +46,14 @@ class CommonPydanticCase(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.user_demo = cls.env.ref("base.user_demo")
+        cls.user_demo = new_test_user(cls.env, login="pydantic_demo")
         cls.user_demo.action_id = False
         cls.user_demo.signature = False
         cls.user_demo.share = False
         cls.currency_eur = cls.env.ref("base.USD")
-        cls.currency_rate = cls.env.ref("base.rateUSD")
+        cls.currency_rate = cls.env["res.currency.rate"].create(
+            {"currency_id": cls.currency_eur.id, "rate": 1.5}
+        )
 
 
 class TestGenericOdooGetterPydanticV2Case(CommonPydanticCase):
