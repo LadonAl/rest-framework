@@ -5,8 +5,8 @@
 
 {
     "name": "Fastapi Auth Partner",
-    "summary": """This provides an implementation of auth_partner for FastAPI""",
-    "version": "19.0.1.0.0",
+    "summary": "This provides an implementation of auth_partner for FastAPI",
+    "version": "20.0.1.0.0",
     "license": "AGPL-3",
     "author": "Akretion,Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/rest-framework",
@@ -16,8 +16,8 @@
     ],
     "data": [
         "security/res_group.xml",
-        "security/ir_rule.xml",
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
+        "security/ir_access.xml",
         "views/auth_partner_view.xml",
         "views/auth_directory_view.xml",
         "views/fastapi_endpoint_view.xml",

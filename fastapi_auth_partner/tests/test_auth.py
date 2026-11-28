@@ -24,9 +24,11 @@ class CommonTestAuth(FastAPITransactionCase):
     @contextmanager
     def _create_test_client(self, **kwargs):
         self.env.invalidate_all()
-        with mute_logger("httpx"):
-            with super()._create_test_client(**kwargs) as test_client:
-                yield test_client
+        with (
+            mute_logger("httpx"),
+            super()._create_test_client(**kwargs) as test_client,
+        ):
+            yield test_client
 
     @classmethod
     def setUpClass(cls) -> None:

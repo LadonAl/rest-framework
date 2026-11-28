@@ -27,6 +27,10 @@ def whoami_public_or_partner(
     ],
 ) -> AuthPartnerResponse:
     if partner:
+        # As the authenticated partner env of fastapi does: the API group only reads
+        # the auth partner of the authenticated partner. Without it the read depended
+        # on a cache filled by a previous sudo() read, which 20.0 no longer shares.
+        partner = partner.with_context(authenticated_partner_id=partner.id)
         return AuthPartnerResponse.from_auth_partner(partner.auth_partner_ids)
     return AuthPartnerResponse(login="no-one", mail_verified=False)
 

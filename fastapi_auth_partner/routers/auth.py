@@ -134,7 +134,7 @@ def impersonate(
         endpoint.public_url
         or endpoint.public_api_url
         or (
-            env["ir.config_parameter"].sudo().get_param("web.base.url")
+            env["ir.config_parameter"].sudo().get_str("web.base.url")
             + endpoint.root_path
         )
     )
@@ -143,7 +143,9 @@ def impersonate(
     return response
 
 
-class AuthService(models.AbstractModel):
+class AuthService(models.TransientModel):
+    # Only used as in-memory records (`new()`), which Odoo 20.0 does not allow on
+    # abstract models. Nothing is ever created in the database.
     _name = "fastapi.auth.service"
     _description = "Fastapi Auth Service"
 
