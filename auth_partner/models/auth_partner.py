@@ -26,11 +26,9 @@ class AuthPartner(models.Model):
     _rec_name = "login"
 
     partner_id = fields.Many2one(
-        "res.partner", "Partner", required=True, ondelete="cascade", index=True
+        "res.partner", required=True, ondelete="cascade", index=True
     )
-    directory_id = fields.Many2one(
-        "auth.directory", "Directory", required=True, index=True
-    )
+    directory_id = fields.Many2one("auth.directory", required=True, index=True)
     user_can_impersonate = fields.Boolean(
         compute="_compute_user_can_impersonate",
         help="Technical field to check if the user can impersonate",
@@ -194,7 +192,7 @@ class AuthPartner(models.Model):
         # You should override this method according to the impersonation url
         # your framework is using
 
-        base = self.env["ir.config_parameter"].sudo().get_param("web.base.url")
+        base = self.env["ir.config_parameter"].sudo().get_str("web.base.url")
         url = f"{base}/auth/impersonate/{token}"
         return url
 

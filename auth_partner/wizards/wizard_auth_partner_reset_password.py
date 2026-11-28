@@ -3,7 +3,7 @@
 # @author Florian Mounier <florian.mounier@akretion.com>
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-from datetime import datetime, timedelta
+from datetime import timedelta
 
 from odoo import api, fields, models
 
@@ -38,7 +38,7 @@ class WizardAuthPartnerResetPassword(models.TransientModel):
         for record in self:
             if record.delay != "manually":
                 duration, key = record.delay.split("-")
-                record.date_validity = datetime.now() + timedelta(
+                record.date_validity = fields.Datetime.now() + timedelta(
                     **{key: float(duration)}
                 )
 

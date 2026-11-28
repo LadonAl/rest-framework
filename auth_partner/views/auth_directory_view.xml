@@ -26,7 +26,8 @@
                         <button
                             class="oe_stat_button"
                             name="%(auth_partner_action)d"
-                            icon="fa-user"
+                            icon="person"
+                            icon_class="oi-filled"
                             type="action"
                             context="{'default_directory_id': id, 'search_default_directory_id': id}"
                         >

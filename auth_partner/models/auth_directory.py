@@ -152,7 +152,7 @@ class AuthDirectory(models.Model):
 
     def _generate_token(self, action, auth_partner, expiration_delta, key_salt=""):
         # We need to sudo here as secret_key is a protected field
-        self = self.sudo()
+        directory = self.sudo()
         return jwt.encode(
             {
                 "exp": datetime.now(tz=timezone.utc) + expiration_delta,
@@ -160,7 +160,7 @@ class AuthDirectory(models.Model):
                 "action": action,
                 "ap": auth_partner.id,
             },
-            self.secret_key + key_salt,
+            directory.secret_key + key_salt,
             algorithm="HS256",
         )
 
@@ -171,8 +171,8 @@ class AuthDirectory(models.Model):
         key_salt=None,
     ):
         # We need to sudo here as secret_key is a protected field
-        self = self.sudo()
-        key = self.secret_key
+        directory = self.sudo()
+        key = directory.secret_key
         if key_salt:
             try:
                 obj = jwt.decode(
@@ -180,7 +180,7 @@ class AuthDirectory(models.Model):
                 )
             except jwt.PyJWTError as e:
                 raise UserError(self.env._("Invalid Token")) from e
-            probable_auth_partner = self.env["auth.partner"].browse(obj["ap"])
+            probable_auth_partner = directory.env["auth.partner"].browse(obj["ap"])
             if not probable_auth_partner:
                 raise UserError(self.env._("Invalid Token"))
             key += key_salt(probable_auth_partner)
@@ -196,7 +196,7 @@ class AuthDirectory(models.Model):
         except jwt.PyJWTError as e:
             raise UserError(self.env._("Invalid Token")) from e
 
-        auth_partner = self.env["auth.partner"].browse(obj["ap"])
+        auth_partner = directory.env["auth.partner"].browse(obj["ap"])
 
         if (
             obj["action"] != action

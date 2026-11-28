@@ -3,16 +3,20 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from contextlib import contextmanager
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from freezegun import freeze_time
 
 from odoo.exceptions import AccessDenied, UserError
-from odoo.tests import new_test_user
+from odoo.tests import new_test_user, tagged
 
 from .common import CommonTestAuthPartner
 
 
+# 20.0 runs tests after every module is installed by default. These tests build
+# the impersonation URL of auth_partner itself, which fastapi_auth_partner replaces
+# when it is installed too.
+@tagged("at_install", "-post_install")
 class TestAuthPartner(CommonTestAuthPartner):
     @contextmanager
     def assert_no_new_mail(self):
@@ -232,7 +236,7 @@ class TestAuthPartner(CommonTestAuthPartner):
         ).impersonate()
         token = action["url"].split("/")[-1]
 
-        with freeze_time(datetime.now() + timedelta(hours=1)):
+        with freeze_time(datetime.now(tz=timezone.utc) + timedelta(hours=1)):
             self.env["auth.partner"]._impersonating(self.directory, token)
 
     def test_impersonate_expired_token(self):
@@ -243,7 +247,7 @@ class TestAuthPartner(CommonTestAuthPartner):
         token = action["url"].split("/")[-1]
 
         with (
-            freeze_time(datetime.now() + timedelta(hours=2)),
+            freeze_time(datetime.now(tz=timezone.utc) + timedelta(hours=2)),
             self.assertRaisesRegex(UserError, "Invalid Token"),
         ):
             self.env["auth.partner"]._impersonating(self.directory, token)
@@ -273,7 +277,7 @@ class TestAuthPartner(CommonTestAuthPartner):
         self.directory.set_password_token_duration = 100
         token = self.auth_partner._generate_set_password_token()
 
-        with freeze_time(datetime.now() + timedelta(hours=1)):
+        with freeze_time(datetime.now(tz=timezone.utc) + timedelta(hours=1)):
             self.auth_partner._set_password(self.directory, token, "ResetSecret")
 
         auth_partner = self.env["auth.partner"]._login(
@@ -286,7 +290,7 @@ class TestAuthPartner(CommonTestAuthPartner):
         token = self.auth_partner._generate_set_password_token()
 
         with (
-            freeze_time(datetime.now() + timedelta(hours=2)),
+            freeze_time(datetime.now(tz=timezone.utc) + timedelta(hours=2)),
             self.assertRaisesRegex(UserError, "Invalid Token"),
         ):
             self.auth_partner._set_password(self.directory, token, "ResetSecret")

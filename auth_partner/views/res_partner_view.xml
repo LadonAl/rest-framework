@@ -8,7 +8,8 @@
                 <button
                     class="oe_stat_button"
                     name="%(auth_partner_action)d"
-                    icon="fa-user"
+                    icon="person"
+                    icon_class="oi-filled"
                     type="action"
                     groups="auth_partner.group_auth_partner_manager"
                     context="{'search_default_partner_id': id}"
