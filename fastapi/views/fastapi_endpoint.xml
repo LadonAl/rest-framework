@@ -17,7 +17,7 @@
                             string="Sync Registry"
                             type="object"
                             class="oe_highlight"
-                            icon="fa-refresh"
+                            icon="refresh"
                             invisible="registry_sync"
                         />
                     </div>
@@ -103,7 +103,7 @@
                     string="Sync Registry"
                     type="object"
                     class="oe_highlight"
-                    icon="fa-refresh"
+                    icon="refresh"
                     invisible="registry_sync"
                 />
             </list>
