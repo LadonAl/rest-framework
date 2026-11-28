@@ -16,7 +16,7 @@ from odoo.addons.auth_jwt.exceptions import (
     UnauthorizedMissingCookie,
 )
 from odoo.addons.auth_jwt.models.auth_jwt_validator import AuthJwtValidator
-from odoo.addons.base.models.res_partner import Partner
+from odoo.addons.base.models.res_partner import ResPartner
 from odoo.addons.fastapi.dependencies import odoo_env
 
 from fastapi import Depends, HTTPException, Request, Response
@@ -187,7 +187,7 @@ class AuthJwtPartner(BaseAuthJwt):
             Environment,
             Depends(odoo_env),
         ],
-    ) -> Partner:
+    ) -> ResPartner:
         validator = _get_auth_jwt_validator(
             self.validator_name or default_validator_name, env
         )
