@@ -94,7 +94,7 @@ class TestUser(FastAPITransactionCase):
             user = res["items"][0]
             self.assertEqual(user["name"], name)
             self.assertEqual(user["address"], address)
-            self.assertFalse("password" in user.keys())
+            self.assertNotIn("password", user)
 
     def test_post_private_user(self):
         """
@@ -121,7 +121,7 @@ class TestUser(FastAPITransactionCase):
             self.assertEqual(user["name"], name)
             self.assertEqual(user["address"], address)
             # Private attrs were not returned
-            self.assertFalse("password" in user.keys())
+            self.assertNotIn("password", user)
 
     def test_post_private_user_generic(self):
         """
@@ -151,7 +151,7 @@ class TestUser(FastAPITransactionCase):
             self.assertEqual(user["name"], name)
             self.assertEqual(user["address"], address)
             # Private attrs were not returned
-            self.assertFalse("password" in user.keys())
+            self.assertNotIn("password", user)
 
     def test_get_user_failed_no_address(self):
         """

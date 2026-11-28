@@ -3,9 +3,8 @@
 
 {
     "name": "Extendable Fastapi",
-    "summary": """
-        Allows the use of extendable into fastapi apps""",
-    "version": "19.0.1.0.0",
+    "summary": "Allows the use of extendable into fastapi apps",
+    "version": "20.0.1.0.0",
     "license": "LGPL-3",
     "author": "ACSONE SA/NV,Odoo Community Association (OCA)",
     "maintainers": ["lmignon"],
