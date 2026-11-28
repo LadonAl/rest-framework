@@ -10,7 +10,7 @@ from starlette.status import HTTP_401_UNAUTHORIZED
 
 from odoo.api import Environment
 
-from odoo.addons.base.models.res_partner import Partner
+from odoo.addons.base.models.res_partner import ResPartner
 from odoo.addons.fastapi.dependencies import fastapi_endpoint, odoo_env
 from odoo.addons.fastapi.models import FastapiEndpoint
 
@@ -36,7 +36,7 @@ class AuthPartner:
         ],
         endpoint: Annotated[FastapiEndpoint, Depends(fastapi_endpoint)],
         fastapi_auth_partner: Annotated[str | None, Cookie()] = None,
-    ) -> Partner:
+    ) -> ResPartner:
         if not fastapi_auth_partner and self.allow_unauthenticated:
             return env["res.partner"].with_user(env.ref("base.public_user")).browse()
 

@@ -22,7 +22,7 @@ methods. See documentation to learn more about how to create a new app.
 
     <record id="fastapi.my_demo_app_user" model="res.users">
         <field
-            name="groups_id"
+            name="group_ids"
             eval="[(4, ref('auth_partner.group_auth_partner_api'))]"
         />
     </record>

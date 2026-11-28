@@ -1,2 +1,5 @@
 odoo_test_helper
 httpx2
+odoo-addon-extendable @ git+https://github.com/LadonAl/rest-framework.git@19.0-mig-extendable#subdirectory=extendable
+odoo-addon-extendable_fastapi @ git+https://github.com/LadonAl/rest-framework.git@19.0-mig-extendable_fastapi#subdirectory=extendable_fastapi
+odoo-addon-auth_partner @ git+https://github.com/LadonAl/rest-framework.git@19.0-mig-auth_partner#subdirectory=auth_partner

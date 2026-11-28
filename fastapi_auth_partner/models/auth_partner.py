@@ -34,7 +34,7 @@ class AuthPartner(models.Model):
             "tag": "display_notification",
             "params": {
                 "title": self.env._("Impersonation successful"),
-                "message": self.env._("You are now impersonating %s\n%%s") % self.login,
+                "message": self.env._("You are now impersonating %s\n%%s", self.login),
                 "links": [
                     {
                         "label": f"{endpoint.app.title()} api docs",
