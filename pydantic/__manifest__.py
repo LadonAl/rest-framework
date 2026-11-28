@@ -14,8 +14,6 @@
     "depends": ["base"],
     "data": [],
     "demo": [],
-    "external_dependencies": {
-        "python": ["pydantic>=2.0.0", "contextvars", "typing-extensions"]
-    },
+    "external_dependencies": {"python": ["pydantic>=2.0.0", "typing-extensions"]},
     "installable": True,
 }
