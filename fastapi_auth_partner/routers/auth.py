@@ -6,6 +6,7 @@
 from datetime import datetime, timedelta, timezone
 from typing import Annotated
 
+from fastapi.responses import RedirectResponse
 from itsdangerous import URLSafeTimedSerializer
 
 from odoo import fields, models, tools
@@ -17,7 +18,6 @@ from odoo.addons.fastapi.dependencies import fastapi_endpoint, odoo_env
 from odoo.addons.fastapi.models import FastapiEndpoint
 
 from fastapi import APIRouter, Depends, Request, Response
-from fastapi.responses import RedirectResponse
 
 from ..dependencies import auth_partner_authenticated_partner
 from ..schemas import (

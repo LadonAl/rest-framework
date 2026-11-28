@@ -2,6 +2,7 @@
 a2wsgi>=1.10.6
 fastapi
 fastapi-openapi-overrides
+itsdangerous
 parse-accept-language
 python-multipart
 ujson
