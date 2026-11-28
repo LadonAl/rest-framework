@@ -3,9 +3,8 @@
 
 {
     "name": "Pydantic",
-    "summary": """
-        Utility addon to ease mapping between Pydantic and Odoo models""",
-    "version": "19.0.1.0.0",
+    "summary": "Utility addon to ease mapping between Pydantic and Odoo models",
+    "version": "20.0.1.0.0",
     "development_status": "Beta",
     "license": "LGPL-3",
     "maintainers": ["lmignon"],

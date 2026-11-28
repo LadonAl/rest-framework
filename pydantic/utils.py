@@ -56,22 +56,21 @@ class PydanticOdooBaseModel(BaseModel):
         odoo_record = info.context and info.context.get("odoo_records").get(
             info.config.get("title")
         )
-        if odoo_record is not None:
-            if info.field_name in odoo_record._fields:
-                field = odoo_record._fields[info.field_name]
-                if value is False and field.type != "boolean":
+        if odoo_record is not None and info.field_name in odoo_record._fields:
+            field = odoo_record._fields[info.field_name]
+            if value is False and field.type != "boolean":
+                return None
+            if field.type == "datetime":
+                # Get the timestamp converted to the client's timezone.
+                # This call also add the tzinfo into the datetime object
+                return fields.Datetime.context_timestamp(odoo_record, value)
+            if field.type == "many2one":
+                if not value:
                     return None
-                if field.type == "datetime":
-                    # Get the timestamp converted to the client's timezone.
-                    # This call also add the tzinfo into the datetime object
-                    return fields.Datetime.context_timestamp(odoo_record, value)
-                if field.type == "many2one":
-                    if not value:
-                        return None
-                    if issubclass(cls.__annotations__.get(info.field_name), int):
-                        # if field typing is an integer we return the .id
-                        # (not the odoo record)
-                        return value.id
+                if issubclass(cls.__annotations__.get(info.field_name), int):
+                    # if field typing is an integer we return the .id
+                    # (not the odoo record)
+                    return value.id
         return value
 
     @model_validator(mode="before")
