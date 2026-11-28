@@ -9,18 +9,20 @@ from typing import Annotated
 from odoo import tests
 from odoo.tools import mute_logger
 
-from odoo.addons.base.models.res_partner import Partner
+from odoo.addons.base.models.res_partner import ResPartner
 from odoo.addons.fastapi_auth_partner.dependencies import AuthPartner
 from odoo.addons.fastapi_auth_partner.routers.auth import auth_router
 from odoo.addons.fastapi_auth_partner.schemas import AuthPartnerResponse
 
 from fastapi import Depends, status
 
+from .common import create_demo_endpoint
+
 
 @auth_router.get("/auth/whoami-public-or-partner")
 def whoami_public_or_partner(
     partner: Annotated[
-        Partner,
+        ResPartner,
         Depends(AuthPartner(allow_unauthenticated=True)),
     ],
 ) -> AuthPartnerResponse:
@@ -31,13 +33,14 @@ def whoami_public_or_partner(
 
 @tests.tagged("post_install", "-at_install")
 class TestEndToEnd(tests.HttpCase):
-    def setUp(self):
-        super().setUp()
-        endpoint = self.env.ref("fastapi_auth_partner.fastapi_endpoint_demo")
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        endpoint = create_demo_endpoint(cls.env)
         endpoint._handle_registry_sync()
 
-        self.fastapi_demo_app = self.env.ref("fastapi.fastapi_endpoint_demo")
-        self.fastapi_demo_app._handle_registry_sync()
+        cls.fastapi_demo_app = cls.env.ref("fastapi.fastapi_endpoint_demo")
+        cls.fastapi_demo_app._handle_registry_sync()
 
     def _register_partner(self):
         return self.url_open(

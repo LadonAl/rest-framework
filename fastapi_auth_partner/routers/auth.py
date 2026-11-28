@@ -13,7 +13,7 @@ from odoo import fields, models, tools
 from odoo.api import Environment
 from odoo.exceptions import ValidationError
 
-from odoo.addons.base.models.res_partner import Partner
+from odoo.addons.base.models.res_partner import ResPartner
 from odoo.addons.fastapi.dependencies import fastapi_endpoint, odoo_env
 from odoo.addons.fastapi.models import FastapiEndpoint
 
@@ -114,7 +114,7 @@ def set_password(
 def profile(
     env: Annotated[Environment, Depends(odoo_env)],
     endpoint: Annotated[FastapiEndpoint, Depends(fastapi_endpoint)],
-    partner: Annotated[Partner, Depends(auth_partner_authenticated_partner)],
+    partner: Annotated[ResPartner, Depends(auth_partner_authenticated_partner)],
 ) -> AuthPartnerResponse:
     helper = env["fastapi.auth.service"].new({"endpoint_id": endpoint})
     auth_partner = helper._get_auth_from_partner(partner)

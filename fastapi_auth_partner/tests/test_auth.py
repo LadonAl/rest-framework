@@ -17,6 +17,7 @@ from odoo.addons.fastapi.dependencies import fastapi_endpoint
 from fastapi import status
 
 from ..routers.auth import auth_router
+from .common import create_demo_endpoint
 
 
 class CommonTestAuth(FastAPITransactionCase):
@@ -30,7 +31,7 @@ class CommonTestAuth(FastAPITransactionCase):
     @classmethod
     def setUpClass(cls) -> None:
         super().setUpClass()
-        cls.demo_app = cls.env.ref("fastapi_auth_partner.fastapi_endpoint_demo")
+        cls.demo_app = create_demo_endpoint(cls.env, getattr(cls, "directory", None))
         cls.env = cls.env(context=dict(cls.env.context, queue_job__no_delay=True))
         cls.default_fastapi_router = auth_router
         cls.default_fastapi_app = cls.demo_app._get_app()
@@ -212,7 +213,7 @@ class TestFastapiAuthPartner(CommonTestAuth, CommonTestAuthPartner):
 
         template = self.env.ref("auth_partner.email_reset_password")
         template.body_html = template.body_html.replace(
-            "https://example.org/", "{{ object.env.context['public_url'] }}"
+            "https://example.org/", "{{ object.env.context.get('public_url') }}"
         )
         with self.new_mails() as new_mails:
             self.env["wizard.auth.partner.reset.password"].create(
