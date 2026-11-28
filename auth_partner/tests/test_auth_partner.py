@@ -8,6 +8,7 @@ from datetime import datetime, timedelta
 from freezegun import freeze_time
 
 from odoo.exceptions import AccessDenied, UserError
+from odoo.tests import new_test_user
 
 from .common import CommonTestAuthPartner
 
@@ -216,7 +217,13 @@ class TestAuthPartner(CommonTestAuthPartner):
 
     def test_impersonate_wrong_user(self):
         with self.assertRaisesRegex(AccessDenied, "not allowed to impersonate"):
-            self.auth_partner.with_user(self.env.ref("base.default_user")).impersonate()
+            self.auth_partner.with_user(
+                new_test_user(
+                    self.env,
+                    login="not_impersonating",
+                    groups="base.group_user,auth_partner.group_auth_partner_manager",
+                )
+            ).impersonate()
 
     def test_impersonate_not_expired_token(self):
         self.directory.impersonating_token_duration = 100
@@ -355,3 +362,9 @@ class TestAuthPartner(CommonTestAuthPartner):
 
         with self.assertRaisesRegex(UserError, "Invalid Token"):
             self.auth_partner._set_password(self.directory, token, "ResetSecret2")
+
+    def test_template_can_be_edited(self):
+        # saving a template renders it, outside the sending of a mail
+        template = self.directory.reset_password_template_id
+        template.body_html = template.body_html.replace("example.org", "example.com")
+        self.assertIn("example.com", template.body_html)

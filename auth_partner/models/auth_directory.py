@@ -139,9 +139,10 @@ class AuthDirectory(models.Model):
         if not template:
             raise UserError(
                 self.env._(
-                    "No email template defined for %(template)s in %(directory)s"
+                    "No email template defined for %(template)s in %(directory)s",
+                    template=type_or_template,
+                    directory=self.name,
                 )
-                % {"template": type_or_template, "directory": self.name}
             )
         template.sudo().with_context(**context).send_mail(
             auth_partner.id, force_send=True, raise_exception=True

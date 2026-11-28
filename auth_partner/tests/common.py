@@ -10,6 +10,22 @@ from odoo.tests.common import TransactionCase
 from odoo.addons.mail.tests.common import MockEmail
 
 
+def create_demo_directory(env):
+    """Create the directory of the demo data, which is not installed by default"""
+    return env["auth.directory"].create(
+        {
+            "name": "Demo Auth Directory",
+            "reset_password_template_id": env.ref(
+                "auth_partner.email_reset_password"
+            ).id,
+            "set_password_template_id": env.ref("auth_partner.email_set_password").id,
+            "validate_email_template_id": env.ref(
+                "auth_partner.email_validate_email"
+            ).id,
+        }
+    )
+
+
 class CommonTestAuthPartner(TransactionCase, MockEmail):
     @classmethod
     def setUpClass(cls):
@@ -22,14 +38,21 @@ class CommonTestAuthPartner(TransactionCase, MockEmail):
             )
         )
 
-        cls.partner = cls.env.ref("auth_partner.res_partner_auth_demo")
+        cls.partner = cls.env["res.partner"].create(
+            {"name": "Demo auth partner", "email": "partner-auth@example.org"}
+        )
         cls.other_partner = cls.partner.copy(
             {"name": "Other Partner", "email": "other-partner-auth@example.org"}
         )
-        cls.auth_partner = cls.partner.auth_partner_ids
-
-        cls.directory = cls.env.ref("auth_partner.demo_directory")
+        cls.directory = create_demo_directory(cls.env)
         cls.directory.impersonating_user_ids = cls.env.ref("base.user_admin")
+        cls.auth_partner = cls.env["auth.partner"].create(
+            {
+                "partner_id": cls.partner.id,
+                "directory_id": cls.directory.id,
+                "password": "Super-secret$1",
+            }
+        )
 
         cls.other_auth_partner = cls.env["auth.partner"].create(
             {
@@ -46,6 +69,7 @@ class CommonTestAuthPartner(TransactionCase, MockEmail):
         mailmail = self.env["mail.mail"]
 
         class MailsProxy(mailmail.__class__):
+            _register = False
             __slots__ = ["_prev", "__weakref__"]
 
             def __init__(self, env, ids, prefetch_ids):
