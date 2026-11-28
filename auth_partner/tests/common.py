@@ -70,7 +70,7 @@ class CommonTestAuthPartner(TransactionCase, MockEmail):
 
         class MailsProxy(mailmail.__class__):
             _register = False
-            __slots__ = ["_prev", "__weakref__"]
+            __slots__ = ["__weakref__", "_prev"]
 
             def __init__(self, env, ids, prefetch_ids):
                 super().__init__(env, ids, prefetch_ids)

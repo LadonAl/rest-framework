@@ -69,8 +69,8 @@ class AuthDirectory(models.Model):
         string="Impersonating Users",
         help="These odoo users can impersonate any partner of this directory",
         default=lambda self: (
-            self.env.ref("base.user_root") | self.env.ref("base.user_admin")
-        ).ids,
+            (self.env.ref("base.user_root") | self.env.ref("base.user_admin")).ids
+        ),
         groups="auth_partner.group_auth_partner_manager",
     )
     force_verified_email = fields.Boolean(
