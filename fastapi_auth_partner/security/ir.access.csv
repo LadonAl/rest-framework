@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+api_access_fastapi_wizard_auth_partner_impersonate,fastapi_wizard_auth_partner_impersonate,wizard.auth.partner.impersonate,auth_partner.group_auth_partner_manager,crud,
+res_partner_api_rule,Auth API (res_partner),res.partner,auth_partner.group_auth_partner_api,r,"[('id', '=', authenticated_partner_id)]"
+auth_partner_api_rule,Auth API (auth_partner),auth.partner,auth_partner.group_auth_partner_api,r,"[('partner_id', '=', authenticated_partner_id)]"
+auth_partner_api_write,Auth API (auth_partner write),auth.partner,auth_partner.group_auth_partner_api,u,

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!--
+        Permissions are added up between rows: the rows of auth_partner that give
+        the API group every partner and every auth partner must not apply once the
+        group is restricted to the authenticated partner (ir.access.csv).
+        auth_partner.api_access_auth_partner was read and write: the read is
+        restricted by auth_partner_api_rule, the write stays as it was
+        (auth_partner_api_write).
+    -->
+    <record id="auth_partner.api_access_res_partner" model="ir.access">
+        <field name="active" eval="False" />
+    </record>
+    <record id="auth_partner.api_access_auth_partner" model="ir.access">
+        <field name="active" eval="False" />
+    </record>
+</odoo>
