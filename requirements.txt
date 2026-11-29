@@ -1,2 +1,4 @@
 # generated from manifests external_dependencies
 extendable>=0.0.4
+pydantic>=2.0.0
+typing-extensions
