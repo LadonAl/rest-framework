@@ -1,4 +1,6 @@
 # generated from manifests external_dependencies
 extendable>=0.0.4
+itsdangerous
 pydantic>=2.0.0
+pyjwt
 typing-extensions

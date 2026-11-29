@@ -1,0 +1,8 @@
+id,name,model_id,group_id/id,operation,domain
+access_auth_directory,auth_directory_system,auth.directory,base.group_system,crud,
+access_auth_directory_read,auth_directory_manager,auth.directory,auth_partner.group_auth_partner_manager,r,
+access_auth_partner,auth_partner_manager,auth.partner,auth_partner.group_auth_partner_manager,crud,
+api_access_auth_partner,auth_partner_api,auth.partner,auth_partner.group_auth_partner_api,ru,
+api_access_res_partner,res_partner_api,res.partner,auth_partner.group_auth_partner_api,r,
+api_access_wizard_auth_partner_reset_password,wizard_auth_partner_reset_password,wizard.auth.partner.reset.password,auth_partner.group_auth_partner_manager,crud,
+api_access_wizard_auth_partner_force_set_password,wizard_auth_partner_force_set_password,wizard.auth.partner.force.set.password,auth_partner.group_auth_partner_manager,crud,
