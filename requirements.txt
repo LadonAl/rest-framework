@@ -1,5 +1,7 @@
 # generated from manifests external_dependencies
 extendable>=0.0.4
+fastapi
+fastapi-openapi-overrides
 itsdangerous
 pydantic>=2.0.0
 pyjwt
