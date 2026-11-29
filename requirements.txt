@@ -4,5 +4,7 @@ extendable>=0.0.4
 fastapi
 fastapi-openapi-overrides
 parse-accept-language
+pydantic>=2.0.0
 python-multipart
+typing-extensions
 ujson
